@@ -6,7 +6,7 @@
 * Commit
 * Ship
 
-[Install](https://dotenvx.com/docs/install) · [Quickstart](https://dotenvx.com/docs/quickstart)
+[PyPI](https://pypi.org/project/python-dotenvx/) · [Quickstart](#quickstart) · [Changelog](https://github.com/dotenvx/python-dotenvx/blob/main/CHANGELOG.md)
 
 ## Quickstart
 
@@ -18,64 +18,49 @@ cd hello-dotenvx
 uv add python-dotenvx
 ```
 
+In an existing pip project, install the same package with `python -m pip install python-dotenvx`.
+
 Create these two files in the project directory.
 
-`.env`
-
 ```dotenv
+# .env
 HELLO=World
 ```
 
-`index.py`
-
 ```python
+# index.py
 import os
 from dotenvx import load_dotenv
 
 load_dotenv()
-
 print(f"Hello {os.environ['HELLO']}")
 ```
 
-Run the script from that directory.
+Run `uv run index.py` (or `python index.py` with pip). The script prints `Hello World`.
 
-```sh
-uv run index.py
+## Loading files
+
+`load_dotenv()` loads values into `os.environ` and preserves existing variables. Pass `override=True` to replace them or `strict=True` to raise on loading errors. To read values into a dictionary without changing the environment, use `dotenv_values()`.
+
+```python
+from dotenvx import dotenv_values
+
+values = dotenv_values(".env.production")
 ```
 
-The script prints `Hello World`.
+An explicit path takes precedence. With the default settings and no path argument, the SDK checks `DOTENV_FILE`, then `DOTENV_PATH`, then looks for files named by exported private keys (for example, `DOTENV_PRIVATE_KEY_PRODUCTION` selects `.env.production`). Otherwise it searches for `.env` from the working directory up through its parents.
 
-&nbsp;
+## Encrypt and deploy
 
-## Usage
-
-*Install* dotenvx.
+With the [dotenvx CLI](https://dotenvx.com/docs/install) installed, run this in the example project to encrypt the values in `.env`.
 
 ```sh
-$ curl -sfS https://dotenvx.sh | sh
-◈ installed (2.38.2:/usr/local/bin/dotenvx)
+dotenvx encrypt
 ```
 
-*Encrypt* your secrets in `.env` files. The values become ciphertext and only your private key can unlock them.
+Commit the encrypted `.env` with your code. Keep the generated `.env.keys` file out of version control. In production, set `DOTENV_PRIVATE_KEY` in your deployment environment using the value from `.env.keys`.
 
-```sh
-$ dotenvx encrypt
-◈ encrypted .env (039 BCA) via .env.keys ⛉
-```
-
-*Commit* your encrypted `.env` files with your code. It's safe. Now you can securely share secrets through git.
-
-```sh
-$ git add .env
-$ git commit -m "encrypt .env"
-```
-
-*Ship* your code and secrets together. Dotenvx uses your private key to decrypt and inject your secrets just-in-time to your code.
-
-```sh
-$ python index.py
-⟐ injected env (2) from .env (039 BCA) via .env.keys ⛉
-```
+Run the script again. The SDK decrypts `HELLO` at runtime and the script still prints `Hello World`.
 
 &nbsp;
 

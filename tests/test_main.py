@@ -65,6 +65,15 @@ def test_load_dotenvx_returns_values(tmp_path, monkeypatch):
     assert os.environ["HELLO"] == "world"
 
 
+def test_disabled_loaders_skip_missing_file_and_preserve_return_types(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "yes")
+    missing = tmp_path / "missing.env"
+
+    assert load_dotenv(missing, strict=True) is False
+    assert load_dotenvx(missing, strict=True) == {}
+    assert capsys.readouterr().err == ""
+
+
 def test_find_dotenv_walks_to_parent(tmp_path, monkeypatch):
     env_path = tmp_path / ".env"
     env_path.write_text("HELLO=world\n", encoding="utf-8")

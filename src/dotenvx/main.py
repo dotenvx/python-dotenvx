@@ -71,10 +71,17 @@ def dotenv_values(
                  resolve_references=resolve_references)["values"]
 
 
-def _disabled():
-    return os.environ.get("PYTHON_DOTENV_DISABLED", "").lower() in {
+def _load_into_environment(dotenv_path, **options) -> Values:
+    if os.environ.get("PYTHON_DOTENV_DISABLED", "").lower() in {
         "1", "true", "t", "yes", "y"
-    }
+    }:
+        return {}
+    result = _load(dotenv_path, **options)
+    os.environ.update(result["injected"])
+    redact_stdout(result["secrets"])
+    if result["inject_summary"] is not None:
+        print(result["inject_summary"], file=sys.stderr)
+    return result["values"]
 
 
 def load_dotenv(
@@ -88,16 +95,10 @@ def load_dotenv(
         resolve_references: bool = False
 ) -> bool:
     """Load values into ``os.environ`` using the shared Rust loader."""
-    if _disabled():
-        return False
-    result = _load(dotenv_path, stream=stream, override=override,
-                   strict=strict, ignore=ignore, convention=convention, key_files=key_files,
-                   resolve_references=resolve_references)
-    os.environ.update(result["injected"])
-    redact_stdout(result["secrets"])
-    if result["inject_summary"] is not None:
-        print(result["inject_summary"], file=sys.stderr)
-    return bool(result["values"])
+    return bool(_load_into_environment(
+        dotenv_path, stream=stream, override=override, strict=strict, ignore=ignore,
+        convention=convention, key_files=key_files, resolve_references=resolve_references,
+    ))
 
 
 def load_dotenvx(
@@ -107,13 +108,7 @@ def load_dotenvx(
         resolve_references: bool = False
 ) -> Values:
     """Load into ``os.environ`` and return the resolved values."""
-    if _disabled():
-        return {}
-    result = _load(dotenv_path, override=override, strict=strict, ignore=ignore,
-                   convention=convention, key_files=key_files,
-                   resolve_references=resolve_references)
-    os.environ.update(result["injected"])
-    redact_stdout(result["secrets"])
-    if result["inject_summary"] is not None:
-        print(result["inject_summary"], file=sys.stderr)
-    return result["values"]
+    return _load_into_environment(
+        dotenv_path, override=override, strict=strict, ignore=ignore,
+        convention=convention, key_files=key_files, resolve_references=resolve_references,
+    )

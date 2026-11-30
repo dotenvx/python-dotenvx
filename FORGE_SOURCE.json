@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/dotenvx/forge",
-  "commit": "f5ffbbc0fa75acf56d69db8e39528b37c78f76b7",
-  "tag": "python-v3.1.6",
-  "version": "3.1.6",
+  "commit": "f938133b4fd8e7614a73d6f31397c25060ca82b3",
+  "tag": "python-v3.1.7",
+  "version": "3.1.7",
   "wheels": {
-    "python_dotenvx-3.1.6-cp38-abi3-macosx_10_12_x86_64.whl": "240a2ba76d9a9e09b5ca3a0e0977118e67760e446fc16d914b8a18286055fad7",
-    "python_dotenvx-3.1.6-cp38-abi3-macosx_11_0_arm64.whl": "d47e8713ffd65c28f98df7653ad242fc7e6ec3387774a0893a9bc461c8eb6663",
-    "python_dotenvx-3.1.6-cp38-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl": "00058f490b443238b4be63a3dc5db45b4c3b61d73bd9da337c0c24035ccd6ed1",
-    "python_dotenvx-3.1.6-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "2f5ce438131868bc21ae5de7bb66410e4690227f7544dfc3445d17d05b4fb461",
-    "python_dotenvx-3.1.6-cp38-abi3-win_amd64.whl": "d853f7c699d264bb409ee5e00003e8abe3de738d8254b0cc0f69805dc2e594e4"
+    "python_dotenvx-3.1.7-cp38-abi3-macosx_10_12_x86_64.whl": "f32fc3ad496905f60811dc538b8fcc8cba78bb1f6ea0c031c6a9e0e1f111e30a",
+    "python_dotenvx-3.1.7-cp38-abi3-macosx_11_0_arm64.whl": "98ce8e5f95d00095632de79d2a711e090a392169b4d67c16106395b1a351575b",
+    "python_dotenvx-3.1.7-cp38-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl": "7b9b2f4f90d2a74f8e83eca3ad02568a5f994ba4bb5a8fa2e8d3d4a30f488b6e",
+    "python_dotenvx-3.1.7-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "d8fe633bce7020cfb07c249ab98645d4e5be8324a64132efb6009abff5cbd28e",
+    "python_dotenvx-3.1.7-cp38-abi3-win_amd64.whl": "e8a556231da92ad0c454523610ec7b7b666e378d53cee0665f2cda502cd54b67"
   }
 }
