@@ -326,3 +326,14 @@ def test_invalid_convention_uses_shared_diagnostic(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     with pytest.raises(RuntimeError, match="INVALID_CONVENTION"):
         load_dotenv(convention="unknown")
+
+
+def test_mlkem_envelopes_use_shared_loader(tmp_path, monkeypatch):
+    from pathlib import Path
+    vector = json.loads((Path(__file__).resolve().parent / "fixtures/mlkem768.json").read_text())
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("HELLO", raising=False)
+    monkeypatch.delenv("DOTENV_PRIVATE_KEY", raising=False)
+    (tmp_path / ".env").write_text(f'DOTENV_PUBLIC_KEY="{vector["publicKey"]}"\nHELLO="{vector["ciphertext"]}"\n')
+    (tmp_path / ".env.keys").write_text(f'DOTENV_PRIVATE_KEY={vector["privateKey"]}\n')
+    assert dotenv_values(tmp_path / ".env")["HELLO"] == vector["plaintext"]
